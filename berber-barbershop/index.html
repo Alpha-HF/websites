@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berber Barbershop | Barber shop in Lower Nob Hill, San Francisco</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Sharp fades and razor line-ups on Bush Street."><meta name="theme-color" content="#080d17">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#080d17;--bg2:#0c1426;--fg:#fbfaf8;--a1:#c1121f;--a2:#8e9aab;--on:#ffffff;--fd:'Bowlby One',sans-serif;--fb:'Manrope',sans-serif;--fdls:-.01em}
+@property --a1{syntax:'<color>';inherits:true;initial-value:#888}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--t0:1.5s;--muted:color-mix(in srgb,var(--fg) 64%,transparent);--line:color-mix(in srgb,var(--fg) 13%,transparent);--ease:cubic-bezier(.16,1,.3,1);--grad:linear-gradient(120deg,var(--a1),var(--a2));--rad:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:17px;line-height:1.6;overflow-x:hidden;transition:--a1 .9s var(--ease)}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+:focus-visible{outline:2px solid var(--a2);outline-offset:4px;border-radius:8px}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--fdw,400);line-height:1;text-wrap:balance}
+::selection{background:var(--a1);color:var(--on)}
+.muted{color:var(--muted)}.sm{font-size:.88rem}
+
+/* film grain + vignette */
+body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,5%)}}
+
+/* progress + cursor glow */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:85;background:var(--grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 14px var(--a1)}
+.glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 20%,transparent),transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity .8s}
+@media(pointer:fine){.glow.on{opacity:1}}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.pre::before{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 38% at 32% 42%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 70%),radial-gradient(34% 34% at 68% 58%,color-mix(in srgb,var(--a2) 45%,transparent),transparent 70%);filter:blur(50px);animation:drift 5s ease-in-out infinite alternate}
+.pre-n{position:relative;font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(2.2rem,6.5vw,5rem);line-height:1.05;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em;padding:0 24px;text-align:center}
+.pre-n .w{display:inline-flex;overflow:hidden;padding:.05em 0 .12em}
+.pre-n .c{display:inline-block;transform:translateY(110%);animation:up .9s var(--ease) forwards;animation-delay:calc(var(--i) * 30ms + .1s)}
+.pre-l{position:absolute;bottom:14vh;left:50%;width:180px;height:2px;margin-left:-90px;background:var(--line);overflow:hidden;border-radius:2px}
+.pre-l i{display:block;height:100%;background:var(--grad);transform-origin:left;animation:load 1.25s var(--ease) forwards}
+.pre.out{animation:preout 1.1s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes preout{to{clip-path:inset(0 0 100% 0)}}
+@keyframes up{to{transform:none}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(7vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,7vh) scale(.92)}}
+
+/* header */
+.top{position:fixed;left:0;right:0;top:0;z-index:70;transition:background .5s,box-shadow .5s,transform .6s var(--ease)}
+.top.sc{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 var(--line)}
+.top.hide{transform:translateY(-110%)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:78px}
+.brand{font-family:var(--fd);font-weight:var(--fdw,400);font-size:1.3rem;text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--muted);position:relative;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a:hover{color:var(--fg)}.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:900px){.nav{display:none}}
+@media(max-width:540px){.top .btn.sm{display:none}}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:1.05em 1.8em;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;isolation:isolate;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s,background-color .4s;will-change:transform}
+.btn span{position:relative;display:inline-block;transition:transform .5s var(--ease)}
+.btn.pri{background:var(--grad);color:var(--on);box-shadow:0 14px 40px -14px var(--a1),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);animation:shine 4s var(--ease) infinite 3s}
+.btn.pri:hover{box-shadow:0 20px 60px -14px var(--a1),inset 0 1px 0 rgba(255,255,255,.3)}
+@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.btn.gl{color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent);border:1px solid color-mix(in srgb,var(--fg) 24%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.gl:hover{background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.btn.wh{background:var(--fg);color:var(--bg)}
+.btn.sm{padding:.65em 1.2em;font-size:.9rem}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:130px 0 clamp(70px,11vh,120px);isolation:isolate}
+.h-bg{position:absolute;inset:0;z-index:-4;will-change:transform}
+.sl{position:absolute;inset:0;opacity:0}
+.sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.n1 .sl{opacity:1}.n1 .sl img{animation:kb1 24s ease-out forwards}
+.n2 .sl{animation:s2 16s infinite;animation-delay:calc(var(--k) * 8s)}.n2 .sl img{animation:kb 16s linear infinite;animation-delay:calc(var(--k) * 8s)}
+.n3 .sl{animation:s3 21s infinite;animation-delay:calc(var(--k) * 7s)}.n3 .sl img{animation:kb 21s linear infinite;animation-delay:calc(var(--k) * 7s)}
+.n2 .sl:first-child,.n3 .sl:first-child{opacity:1}
+@keyframes s2{0%{opacity:0}6%{opacity:1}50%{opacity:1}58%{opacity:0}100%{opacity:0}}
+@keyframes s3{0%{opacity:0}5%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
+@keyframes kb{0%{transform:scale(1.18) translate(0,0)}50%{transform:scale(1.04) translate(-1.5%,1%)}100%{transform:scale(1.18) translate(0,0)}}
+@keyframes kb1{to{transform:scale(1.02) translate(-1%,1%)}}
+.aurora{position:absolute;inset:-15%;z-index:-3;filter:blur(80px);opacity:.38;mix-blend-mode:screen;pointer-events:none}
+.aurora i{position:absolute;width:52vw;height:52vw;border-radius:50%;background:var(--a1);animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:-12%;top:20%}
+.aurora i:nth-child(2){right:-14%;top:-14%;background:var(--a2);animation-duration:23s;animation-delay:-7s}
+.aurora i:nth-child(3){left:32%;bottom:-36%;background:color-mix(in srgb,var(--a1) 50%,var(--a2));animation-duration:27s;animation-delay:-13s}
+.nophoto .aurora{opacity:.85}
+.h-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,color-mix(in srgb,var(--bg) 10%,transparent) 28%,color-mix(in srgb,var(--bg) 40%,transparent) 58%,var(--bg) 100%),radial-gradient(110% 80% at 15% 95%,color-mix(in srgb,var(--bg) 85%,transparent),transparent 62%),radial-gradient(140% 100% at 50% 50%,transparent 55%,color-mix(in srgb,#000 55%,transparent) 100%)}
+.h-in{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;will-change:transform,opacity}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:.98rem;color:color-mix(in srgb,var(--fg) 80%,transparent);margin-bottom:20px}
+.kick::before{content:"";width:40px;height:1px;background:var(--grad);box-shadow:0 0 10px var(--a1)}
+.h1{font-size:clamp(3.4rem,9.6vw,9.8rem);line-height:.9;letter-spacing:var(--fdls,-.025em);margin-left:-.04em;text-shadow:none}
+.h1 .w,.split .w{display:inline-block;overflow:hidden;padding:.08em .03em .14em;margin:-.08em -.03em -.14em;vertical-align:top}
+.h1 .ch{display:inline-block;transform:translateY(115%) rotate(8deg);transform-origin:0 100%;color:var(--fg);animation:up 1.2s var(--ease) forwards,glint 8s ease-in-out infinite;animation-delay:calc(var(--t0) + var(--i) * 40ms),calc(var(--t0) + 1.8s + var(--i) * 55ms)}
+@keyframes glint{0%,10%,100%{color:var(--fg);text-shadow:0 0 0 transparent}4%{color:color-mix(in srgb,var(--a1) 55%,#fff);text-shadow:0 0 34px color-mix(in srgb,var(--a1) 80%,transparent)}}
+.h1 .w,.split .w,.f-big span{white-space:nowrap}
+@keyframes sheen{from{background-position:0 0}to{background-position:220vw 0}}
+.h-tag{font-size:clamp(1.12rem,1.7vw,1.42rem);color:color-mix(in srgb,var(--fg) 82%,transparent);max-width:34ch;margin:26px 0 34px}
+.fade{opacity:0;transform:translateY(26px);filter:blur(10px);animation:fin 1.3s var(--ease) forwards;animation-delay:calc(var(--t0) + var(--d,0) * .14s + .55s)}
+@keyframes fin{to{opacity:1;transform:none;filter:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:.5em 1.05em;border-radius:999px;background:color-mix(in srgb,var(--fg) 8%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:.88rem}
+.chip b{font-weight:400;letter-spacing:1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-sig{justify-self:end;width:100%;max-width:430px}
+.scue{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);text-decoration:none;letter-spacing:.08em}
+.scue span{width:1px;height:48px;background:linear-gradient(var(--fg),transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){.h-in{grid-template-columns:1fr;gap:34px}.h-sig{justify-self:start;max-width:380px}.scue{display:none}}
+
+/* glass + gradient border */
+.glass{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--fg) 7%,transparent),color-mix(in srgb,var(--fg) 2%,transparent));border:1px solid var(--line);border-radius:var(--rad);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 30px 80px -40px rgba(0,0,0,.7),inset 0 1px 0 color-mix(in srgb,var(--fg) 10%,transparent)}
+.gb{border-color:transparent}
+.gb::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 50%,var(--a1) 68%,var(--a2) 82%,transparent 96%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+
+/* marquee */
+.mq{position:relative;padding:clamp(26px,3.6vw,46px) 0;overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg))}
+.mq-t{display:flex;align-items:center;width:max-content;gap:.5em;font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(2.8rem,7.4vw,6.6rem);line-height:1.05;white-space:nowrap;will-change:transform}
+.mq-t span{color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--fg) 42%,transparent)}
+.mq-t span:nth-of-type(3n+2){background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
+.mq-t em{font-style:normal;font-size:.4em;color:var(--a1);text-shadow:0 0 20px var(--a1)}
+
+/* sections */
+.sec{position:relative;padding:clamp(100px,14vw,180px) 0}
+.h2{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.96;letter-spacing:var(--fdls,-.02em);margin-bottom:.55em}
+.split .ch{display:inline-block;transform:translateY(115%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i) * 28ms)}
+.split.in .ch{transform:none}
+.sec-h{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.sec-h .h2{margin:0}
+.sec-p{color:var(--muted);font-size:1.12rem;max-width:36ch;justify-self:end}
+@media(max-width:860px){.sec-h{grid-template-columns:1fr}.sec-p{justify-self:start}}
+.rv{opacity:0;transform:translateY(46px);filter:blur(12px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* story */
+.story::before{content:"";position:absolute;width:60vw;height:60vw;left:-25vw;top:10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 16%,transparent),transparent 65%);pointer-events:none}
+.st-g{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.lede{font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(1.75rem,3.5vw,3.1rem);line-height:1.2;letter-spacing:-.01em}
+.lede .wd{opacity:.13;transition:opacity .5s,text-shadow .5s}
+.lede .wd.on{opacity:1}
+.people{display:flex;align-items:center;gap:16px;margin-top:40px;color:var(--muted);font-size:1.08rem}
+.people i{flex:0 0 46px;height:1px;background:var(--grad)}
+.stats{display:grid;gap:16px}
+.stat{padding:30px 30px 28px}
+.stat .num{display:block;font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(3.8rem,7.4vw,6rem);line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--a1) 35%,transparent))}
+.stat .lbl{display:block;color:var(--muted);font-size:.95rem;margin-top:10px}
+.stars{position:relative;display:inline-block;margin-top:14px;font-size:1.3rem;letter-spacing:3px;line-height:1;font-family:system-ui,sans-serif}
+.stars i{font-style:normal;color:color-mix(in srgb,var(--fg) 18%,transparent)}
+.stars b{position:absolute;inset:0;width:0;overflow:hidden;white-space:nowrap;color:var(--a2);text-shadow:0 0 14px var(--a2);transition:width 1.8s var(--ease) .4s}
+.in .stars b{width:var(--pct)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts li{padding:.45em 1em;border-radius:999px;border:1px solid var(--line);font-size:.88rem;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+@media(max-width:900px){.st-g{grid-template-columns:1fr}}
+
+/* services */
+.svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{min-height:230px;padding:76px 30px 30px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;--mx:50%;--my:50%;transition:transform .7s var(--ease),border-color .5s,opacity 1.2s var(--ease),filter 1.2s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(460px circle at var(--mx) var(--my),color-mix(in srgb,var(--a1) 26%,transparent),transparent 45%);opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--a1) 45%,transparent)}
+.card:hover::after{opacity:1}
+.card .dot{position:absolute;top:30px;left:30px;width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 22px var(--a1),0 0 0 6px color-mix(in srgb,var(--a1) 14%,transparent)}
+.card h3{font-size:clamp(1.45rem,2vw,1.85rem);margin-bottom:10px;position:relative}
+.card p{color:var(--muted);position:relative}
+@media(max-width:1000px){.svc-g{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svc-g{grid-template-columns:1fr}.card{min-height:0;padding-top:70px}}
+
+/* gallery (pinned horizontal) */
+.gal{position:relative}
+.gal-pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,44px)}
+.gal-h{display:flex;align-items:end;justify-content:space-between;gap:30px;width:100%}
+.gal-h .h2{margin:0}
+.g-prog{flex:0 0 min(260px,30vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.g-prog i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.g-track{display:flex;align-items:center;gap:22px;padding:0 max(clamp(18px,4vw,44px),calc((100vw - 1260px) / 2 + 44px));width:max-content;will-change:transform}
+.g-i{position:relative;flex:0 0 auto;height:min(60vh,560px);aspect-ratio:4/5;border-radius:var(--rad);overflow:hidden;background:color-mix(in srgb,var(--fg) 6%,transparent);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.g-i:nth-child(3n+2){aspect-ratio:3/2;height:min(48vh,440px)}
+.g-i:nth-child(3n){height:min(52vh,480px);aspect-ratio:1}
+.g-i img{position:absolute;top:0;left:-10%;width:120%;max-width:none;height:100%;object-fit:cover;transform:translateX(var(--px,0));transition:scale 1.2s var(--ease)}
+.g-i:hover img{scale:1.06}
+.g-i::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),transparent 40%);opacity:.8;transition:opacity .5s}
+.g-i:hover::after{opacity:0}
+@media(max-width:760px){.gal{height:auto!important}.gal-pin{position:relative;height:auto;min-height:0;padding:100px 0 60px}.g-prog{display:none}
+ .g-track{width:100%;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none;padding-bottom:10px}.g-track::-webkit-scrollbar{display:none}.g-i{scroll-snap-align:center;height:62vh!important;aspect-ratio:3/4!important}}
+
+/* reviews */
+.rvw{overflow:hidden}
+.rvw::before{content:"";position:absolute;right:-20vw;top:0;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 14%,transparent),transparent 65%);pointer-events:none}
+.qmark{display:block;font-family:Georgia,serif;font-size:clamp(9rem,18vw,15rem);line-height:.7;height:.45em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:-10px 0 10px -6px}
+.r-stage{display:grid;max-width:1040px;position:relative}
+.q{grid-area:1/1;visibility:hidden}
+.q.on{visibility:visible}
+.q-st{display:block;color:var(--a2);letter-spacing:4px;text-shadow:0 0 14px var(--a2);margin-bottom:10px}
+.q blockquote{font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(1.55rem,3.1vw,2.7rem);line-height:1.26;margin-bottom:34px}
+.q .wd{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(14px)}
+.q.on .wd{animation:fin .9s var(--ease) forwards;animation-delay:calc(var(--i) * 24ms)}
+.q figcaption{display:flex;align-items:center;gap:14px}
+.q figcaption small{display:block;color:var(--muted);font-size:.86rem}
+.av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--on);font-weight:700}
+.r-ctl{display:flex;align-items:center;gap:14px;margin-top:46px;max-width:1040px}
+.r-ctl button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);font-size:1.7rem;line-height:1;background:color-mix(in srgb,var(--fg) 5%,transparent);transition:background .3s,border-color .3s}
+.r-ctl button:hover{background:color-mix(in srgb,var(--a1) 25%,transparent);border-color:var(--a1)}
+.bar{flex:1;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.bar i.run{animation:bar 8s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.r-c{color:var(--muted);font-size:.9rem;min-width:52px;text-align:right}.r-c b{color:var(--fg)}
+
+/* visit */
+.v-g{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:16px}
+.vc{padding:34px}
+.vc h3{font-size:1.5rem;margin-bottom:18px}
+.vc p{margin-bottom:8px}
+.vc .addr{font-size:1.15rem}
+.vc a{text-decoration-color:color-mix(in srgb,var(--a1) 60%,transparent);text-underline-offset:4px}
+.vc table{width:100%;border-collapse:collapse;font-size:.96rem}
+.vc th{text-align:left;font-weight:400;padding:8px 0;color:var(--muted)}
+.vc td{text-align:right;padding:8px 0}
+.vc tr{border-bottom:1px solid var(--line)}
+.vc tr.today th,.vc tr.today td{color:var(--fg);font-weight:700}
+.vc tr.today th::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1);margin-right:10px;vertical-align:middle}
+.now{display:inline-flex;align-items:center;gap:9px;padding:.4em 1em;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);border:1px solid var(--line);font-size:.88rem;margin-bottom:14px}
+.now i{width:9px;height:9px;border-radius:50%;background:#8b8f98}
+.now.open i{background:#34d07a;box-shadow:0 0 0 0 #34d07a99;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #34d07a00}100%{box-shadow:0 0 0 0 #34d07a00}}
+.map{padding:0;overflow:hidden;min-height:400px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;filter:invert(.9) hue-rotate(180deg) saturate(.55) contrast(.92) brightness(.95)}
+@media(max-width:1000px){.v-g{grid-template-columns:1fr 1fr}.map{grid-column:1/-1}}
+@media(max-width:640px){.v-g{grid-template-columns:1fr}.vc{padding:28px}}
+
+/* cta band */
+.cta-w{padding:0 clamp(12px,2.5vw,30px) clamp(60px,8vw,100px)}
+.cta{position:relative;border-radius:40px;overflow:hidden;padding:clamp(80px,11vw,150px) clamp(24px,6vw,80px);text-align:center;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:-40%;z-index:-2;background:conic-gradient(from var(--ang),var(--a1),var(--a2),color-mix(in srgb,var(--a1) 35%,var(--bg)),var(--a2),var(--a1));filter:blur(70px);animation:spin 14s linear infinite}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 90% at 50% 50%,color-mix(in srgb,var(--bg) 30%,transparent),color-mix(in srgb,var(--bg) 62%,transparent))}
+.cta .h2{font-size:clamp(2.6rem,7.6vw,6.6rem);margin-bottom:.35em}
+.cta p{font-size:1.15rem;margin-bottom:34px;color:color-mix(in srgb,var(--fg) 85%,transparent)}
+.cta .ctas{justify-content:center}
+
+/* footer */
+.foot{padding:30px 0 130px;overflow:hidden}
+.f-big{font-family:var(--fd);font-weight:var(--fdw,400);line-height:.9;white-space:nowrap;margin-bottom:46px;font-size:12vw;letter-spacing:-.02em}
+.f-big span{display:inline-block;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--fg) 26%,transparent);background:var(--grad) no-repeat;background-size:0% 100%;-webkit-background-clip:text;background-clip:text;transition:background-size 2.4s var(--ease)}
+.f-big.in span{background-size:100% 100%}
+.f-row{display:grid;grid-template-columns:1fr auto;gap:8px 30px;color:var(--muted);border-top:1px solid var(--line);padding-top:26px}
+.f-row p:last-child{grid-column:1/-1}
+@media(min-width:701px){.foot{padding-bottom:60px}}
+
+/* mobile action bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:75;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transform:translateY(150%);transition:transform .6s var(--ease)}
+.mbar.show{transform:none}
+.mbar a{text-align:center;padding:.8em;border-radius:999px;text-decoration:none;font-weight:600}
+.mbar a:first-child{background:var(--grad);color:var(--on)}
+@media(max-width:700px){.mbar{display:grid}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;animation:lbin .4s var(--ease)}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,1500px);max-height:86vh;border-radius:16px;box-shadow:0 40px 120px -30px rgba(0,0,0,.9);animation:zoom .6s var(--ease)}
+.lb button{position:absolute;color:var(--fg);font-size:2.2rem;width:58px;height:58px;border-radius:50%;background:color-mix(in srgb,var(--fg) 10%,transparent);border:1px solid var(--line)}
+.lb-x{top:20px;right:20px}.lb-p{left:20px}.lb-n{right:20px}
+@keyframes lbin{from{opacity:0}}
+@keyframes zoom{from{opacity:0;transform:scale(.9);filter:blur(10px)}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.rv,.fade{opacity:1;transform:none;filter:none}.h1 .ch,.split .ch{transform:none}.lede .wd{opacity:1}.q .wd{opacity:1;filter:none;transform:none}.pre{display:none}}
+@media(max-width:760px){.h-shade{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 72%,transparent) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 40%,color-mix(in srgb,var(--bg) 80%,transparent) 75%,var(--bg) 100%)}.h-tag,.kick{text-shadow:0 1px 14px color-mix(in srgb,var(--bg) 90%,transparent)}.btn.gl{background:color-mix(in srgb,var(--bg) 55%,transparent)}}
+
+
+.sigc{padding:16px;border-radius:30px}
+.ph{position:relative;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 6px 2px;font-size:.88rem;color:var(--muted)}
+.cap b{color:var(--fg);font-weight:600}
+
+.pole-band{height:4px;overflow:hidden;opacity:.9}
+.pole-band i{display:block;height:100%;width:calc(100% + 68px);background:repeating-linear-gradient(-45deg,var(--a1) 0 12px,#fff 12px 24px,var(--a2) 24px 36px,#fff 36px 48px);animation:band 2.4s linear infinite}
+@keyframes band{to{transform:translateX(-67.88px)}}
+.b-sig{display:grid;grid-template-columns:46px 1fr;gap:16px;height:min(500px,58vh)}
+.pole{position:relative;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 40px -6px var(--a1),0 0 0 3px color-mix(in srgb,#fff 25%,transparent)}
+.pole i{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);background:repeating-linear-gradient(150deg,var(--a1) 0 16px,#fff 16px 32px,var(--a2) 32px 48px,#fff 48px 64px);animation:spin2 1.5s linear infinite}
+.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.6) 35%,rgba(255,255,255,0) 60%,rgba(0,0,0,.35))}
+@keyframes spin2{to{transform:translateY(-73.9px)}}
+.b-sig .ph{height:100%}
+@media(max-width:900px){.b-sig{height:340px}}
+.f-barber .h1{text-transform:none}
+</style></head>
+<body class="f-barber">
+<div class="pre" aria-hidden="true"><p class="pre-n"><span class="w"><span class="c" style="--i:0">B</span><span class="c" style="--i:1">e</span><span class="c" style="--i:2">r</span><span class="c" style="--i:3">b</span><span class="c" style="--i:4">e</span><span class="c" style="--i:5">r</span></span> <span class="w"><span class="c" style="--i:6">B</span><span class="c" style="--i:7">a</span><span class="c" style="--i:8">r</span><span class="c" style="--i:9">b</span><span class="c" style="--i:10">e</span><span class="c" style="--i:11">r</span><span class="c" style="--i:12">s</span><span class="c" style="--i:13">h</span><span class="c" style="--i:14">o</span><span class="c" style="--i:15">p</span></span></p><div class="pre-l"><i></i></div></div><div class="prog" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><header class="top" id="hdr"><div class="wrap"><a class="brand" href="#top">Berber Barbershop</a><nav class="nav" aria-label="Sections"><a href="#svc">Services</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav><a class="btn pri sm mag" href="tel:+14154005206"><span>Call (415) 400-5206</span></a></div><div class="pole-band" aria-hidden="true"><i></i></div></header><main><section class="hero n3" id="top"><div class="h-bg"><div class="sl" style="--k:0"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUePt7ybBlQfHocqgVzs7hTb2s8mOULfjET5mp1l8HM3xIH1QHaJGK6JjozZ08KFxC02SInXgAkrn8vKWdoi0uo0sJVLEtA1mldKhtX_pH0UxAFjdjdkuGerERdp0RhPGTgS1oPKE83lA=w2000-h1300-k-no" alt="" referrerpolicy="no-referrer"></div><div class="sl" style="--k:1"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRNfRNxklXvAWmk79IdhczqJxIqJ9rk43tiRXExgcgoXVDIMi7vivmekxj5r0ngDdbOKFq0nr-rAgrbFH2J4ivibbqHgAfaJ4oKPLjpr8PcWRGJ1ZIFTsh487z3TWsw7qt6zRujAhWFSg=w2000-h1300-k-no" alt="" loading=lazy referrerpolicy="no-referrer"></div><div class="sl" style="--k:2"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S_-pqAknQJfpn-dOn6CACPPLON8MwrfywDshoBHD0glnHtWghwWDxiTITmU3RKbW_2yAn9zQIfgnE04_0T22ibjpBMZwzgNprsMRBxFh7rbHbUy2kw0rFgNEfObuCjG8tP4FGH=w2000-h1300-k-no" alt="" loading=lazy referrerpolicy="no-referrer"></div></div><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="h-shade" aria-hidden="true"></div><div class="wrap h-in"><div class="h-txt"><p class="kick fade" style="--d:0">Lower Nob Hill, San Francisco</p><h1 class="h1" aria-label="Berber Barbershop"><span class="w"><span class="ch" style="--i:0">B</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">b</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">r</span></span> <span class="w"><span class="ch" style="--i:6">B</span><span class="ch" style="--i:7">a</span><span class="ch" style="--i:8">r</span><span class="ch" style="--i:9">b</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">r</span><span class="ch" style="--i:12">s</span><span class="ch" style="--i:13">h</span><span class="ch" style="--i:14">o</span><span class="ch" style="--i:15">p</span></span></h1><p class="h-tag fade" style="--d:1">Sharp fades and razor line-ups on Bush Street.</p><div class="ctas fade" style="--d:2"><a class="btn pri mag" href="tel:+14154005206"><span>Call (415) 400-5206</span></a><a class="btn gl mag" href="https://www.google.com/maps/search/?api=1&query=Berber%20Barbershop%2C%20878%20Bush%20St%2C%20San%20Francisco%2C%20CA%2094108" target="_blank" rel="noopener"><span>Get directions</span></a></div><div class="chips fade" style="--d:3"><span class="chip"><b aria-hidden="true">★★★★☆</b>4.2 from 243 Google reviews</span><span class="chip">Walk-ins welcome</span><span class="chip">Appointments available</span></div></div><div class="h-sig fade" style="--d:2"><div class="sigc glass gb float"><div class="b-sig"><div class="pole" aria-hidden="true"><i></i></div><div class="ph "><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpwTZQ8VnkXs7RhAxeaAa20ZRMHCYoKQrIOOP9xc54cSsqCpYnatK9APswV8NzcastpPhotRECUMHLIx1H3b1IhzHWpiOPYJMRuMDJRqlPWRa6ga-nzLHoQcvBM1oAgjA4WV-0vbpy65RK=w900-h1100-k-no" alt="Berber Barbershop" referrerpolicy="no-referrer"></div></div></div></div></div><a class="scue" href="#story" aria-label="Scroll to story"><span></span>Scroll</a></section><div class="mq" aria-hidden="true"><div class="mq-t"><span>Fades</span><em aria-hidden="true">✦</em><span>Razor line-ups</span><em aria-hidden="true">✦</em><span>Beard trims</span><em aria-hidden="true">✦</em><span>Quick cuts</span><em aria-hidden="true">✦</em><span>Walk-ins welcome</span><em aria-hidden="true">✦</em><span>Senior cuts</span><em aria-hidden="true">✦</em><span>Fades</span><em aria-hidden="true">✦</em><span>Razor line-ups</span><em aria-hidden="true">✦</em><span>Beard trims</span><em aria-hidden="true">✦</em><span>Quick cuts</span><em aria-hidden="true">✦</em><span>Walk-ins welcome</span><em aria-hidden="true">✦</em><span>Senior cuts</span><em aria-hidden="true">✦</em><span>Fades</span><em aria-hidden="true">✦</em><span>Razor line-ups</span><em aria-hidden="true">✦</em><span>Beard trims</span><em aria-hidden="true">✦</em><span>Quick cuts</span><em aria-hidden="true">✦</em><span>Walk-ins welcome</span><em aria-hidden="true">✦</em><span>Senior cuts</span><em aria-hidden="true">✦</em></div></div><section class="sec story" id="story"><div class="wrap st-g"><div><p class="lede" data-words><span class="wd" style="--i:0">A</span> <span class="wd" style="--i:1">neighborhood</span> <span class="wd" style="--i:2">shop</span> <span class="wd" style="--i:3">where</span> <span class="wd" style="--i:4">the</span> <span class="wd" style="--i:5">fade</span> <span class="wd" style="--i:6">is</span> <span class="wd" style="--i:7">the</span> <span class="wd" style="--i:8">specialty.</span> <span class="wd" style="--i:9">Customers</span> <span class="wd" style="--i:10">come</span> <span class="wd" style="--i:11">back</span> <span class="wd" style="--i:12">for</span> <span class="wd" style="--i:13">razor</span> <span class="wd" style="--i:14">line-ups,</span> <span class="wd" style="--i:15">perfectly</span> <span class="wd" style="--i:16">blended</span> <span class="wd" style="--i:17">fades</span> <span class="wd" style="--i:18">and</span> <span class="wd" style="--i:19">a</span> <span class="wd" style="--i:20">barber</span> <span class="wd" style="--i:21">who</span> <span class="wd" style="--i:22">takes</span> <span class="wd" style="--i:23">the</span> <span class="wd" style="--i:24">time</span> <span class="wd" style="--i:25">to</span> <span class="wd" style="--i:26">send</span> <span class="wd" style="--i:27">you</span> <span class="wd" style="--i:28">out</span> <span class="wd" style="--i:29">clean.</span></p><p class="people rv"><i aria-hidden="true"></i>Regulars ask for Aghiles and Rachid by name.</p></div><div class="stats"><div class="stat glass gb rv" style="--i:0"><span class="num" data-count="4.2" data-dec="1">4.2</span><span class="stars" style="--pct:84%" aria-label="4.2 out of 5"><i>★★★★★</i><b>★★★★★</b></span><span class="lbl">Average Google rating</span></div><div class="stat glass rv" style="--i:1"><span class="num" data-count="243">243</span><span class="lbl">Google reviews from real customers</span></div><div class="stat glass rv" style="--i:2"><ul class="facts"><li>Walk-ins welcome</li><li>Appointments available</li><li>Wheelchair accessible entrance</li><li>Wheelchair accessible restroom</li></ul></div></div></div></section><section class="sec svc" id="svc"><div class="wrap"><div class="sec-h"><h2 class="h2 split " aria-label="Cuts and shaves"><span class="w"><span class="ch" style="--i:0">C</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">s</span></span> <span class="w"><span class="ch" style="--i:4">a</span><span class="ch" style="--i:5">n</span><span class="ch" style="--i:6">d</span></span> <span class="w"><span class="ch" style="--i:7">s</span><span class="ch" style="--i:8">h</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">v</span><span class="ch" style="--i:11">e</span><span class="ch" style="--i:12">s</span></span></h2><p class="sec-p rv">Sharp fades and razor line-ups on Bush Street.</p></div><ul class="svc-g"><li class="card glass rv" style="--i:0"><i class="dot" aria-hidden="true"></i><h3>Fades</h3><p>Skin, low, mid or high, blended the way you ask for it.</p></li><li class="card glass rv" style="--i:1"><i class="dot" aria-hidden="true"></i><h3>Razor line-ups</h3><p>Crisp edges around the hairline and beard.</p></li><li class="card glass rv" style="--i:2"><i class="dot" aria-hidden="true"></i><h3>Beard trims</h3><p>Shaped, lined and finished with a razor.</p></li><li class="card glass rv" style="--i:0"><i class="dot" aria-hidden="true"></i><h3>Quick cuts</h3><p>In and out on a lunch break, without cutting corners.</p></li><li class="card glass rv" style="--i:1"><i class="dot" aria-hidden="true"></i><h3>Walk-ins welcome</h3><p>Stop by, or book ahead if you want a set time.</p></li><li class="card glass rv" style="--i:2"><i class="dot" aria-hidden="true"></i><h3>Senior cuts</h3><p>Ask about pricing for seniors when you book.</p></li></ul></div></section><section class="gal" id="photos"><div class="gal-pin"><div class="wrap gal-h"><h2 class="h2 split " aria-label="Inside Berber Barbershop"><span class="w"><span class="ch" style="--i:0">I</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">s</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">d</span><span class="ch" style="--i:5">e</span></span> <span class="w"><span class="ch" style="--i:6">B</span><span class="ch" style="--i:7">e</span><span class="ch" style="--i:8">r</span><span class="ch" style="--i:9">b</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">r</span></span> <span class="w"><span class="ch" style="--i:12">B</span><span class="ch" style="--i:13">a</span><span class="ch" style="--i:14">r</span><span class="ch" style="--i:15">b</span><span class="ch" style="--i:16">e</span><span class="ch" style="--i:17">r</span><span class="ch" style="--i:18">s</span><span class="ch" style="--i:19">h</span><span class="ch" style="--i:20">o</span><span class="ch" style="--i:21">p</span></span></h2><div class="g-prog" aria-hidden="true"><i></i></div></div><div class="g-track"><button class="g-i" data-i="0" aria-label="Open photo 1 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUePt7ybBlQfHocqgVzs7hTb2s8mOULfjET5mp1l8HM3xIH1QHaJGK6JjozZ08KFxC02SInXgAkrn8vKWdoi0uo0sJVLEtA1mldKhtX_pH0UxAFjdjdkuGerERdp0RhPGTgS1oPKE83lA=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="1" aria-label="Open photo 2 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpwTZQ8VnkXs7RhAxeaAa20ZRMHCYoKQrIOOP9xc54cSsqCpYnatK9APswV8NzcastpPhotRECUMHLIx1H3b1IhzHWpiOPYJMRuMDJRqlPWRa6ga-nzLHoQcvBM1oAgjA4WV-0vbpy65RK=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="2" aria-label="Open photo 3 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRNfRNxklXvAWmk79IdhczqJxIqJ9rk43tiRXExgcgoXVDIMi7vivmekxj5r0ngDdbOKFq0nr-rAgrbFH2J4ivibbqHgAfaJ4oKPLjpr8PcWRGJ1ZIFTsh487z3TWsw7qt6zRujAhWFSg=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="3" aria-label="Open photo 4 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S_-pqAknQJfpn-dOn6CACPPLON8MwrfywDshoBHD0glnHtWghwWDxiTITmU3RKbW_2yAn9zQIfgnE04_0T22ibjpBMZwzgNprsMRBxFh7rbHbUy2kw0rFgNEfObuCjG8tP4FGH=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="4" aria-label="Open photo 5 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TH40Npu2KxVmN9yVuoCiqwtSK-pKgWe8mozvBSwunA6-b0jxBfMYFweG_Pwu-cCw84qL9l2F4QNxKDmyf2ZbOjpfnkzcJ3spSIKbwRLy494OzyvQ2T3Okt8T2DDNZ4VzKU05lewVN7QcOg=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="5" aria-label="Open photo 6 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9To7MxYIDVWRYTHzznwoAAqHRB5-qVrIVRv13U0pd0ZxZ4H09FQP5IizeUVlyIC1ziiSuQcvJADcfDG-U1hcueH3SAtkP2tnNFw_yU5mf9NHckA_kBIn0z3d3hhcFIGy7amIwSdVmycPuan=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="6" aria-label="Open photo 7 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2mvJEv2_uLQmXM1EYsS8qnhlDeFvPY0A-7ZQXOZ4sCKcjYR-qrlFCWrNquTq8PsHYIwEaK5jZF_LE9FWKn9KFSBMnma3z_DPfdVO3ESyDTqpi36UCVrjF5_Cig6kxZvrdsMDyVdTNp9LO=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button><button class="g-i" data-i="7" aria-label="Open photo 8 of 8"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4FcCYZPejML3Mzum9DamTtraXmbCRUBg2gtCWG0ZBVHeohfOzRa1YGiATz6O9ckF5PsYHXaPldbTyMb4pg8q-8YmfOkEJMMMbbUhnPWfFPD985d_Tg8EoOmXJk1y0T4o0116kiWR76OI=w1200-h1400-k-no" alt="Photo of Berber Barbershop" loading="lazy" referrerpolicy="no-referrer"></button></div></div><script type="application/json" id="g-data">["https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUePt7ybBlQfHocqgVzs7hTb2s8mOULfjET5mp1l8HM3xIH1QHaJGK6JjozZ08KFxC02SInXgAkrn8vKWdoi0uo0sJVLEtA1mldKhtX_pH0UxAFjdjdkuGerERdp0RhPGTgS1oPKE83lA=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpwTZQ8VnkXs7RhAxeaAa20ZRMHCYoKQrIOOP9xc54cSsqCpYnatK9APswV8NzcastpPhotRECUMHLIx1H3b1IhzHWpiOPYJMRuMDJRqlPWRa6ga-nzLHoQcvBM1oAgjA4WV-0vbpy65RK=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRNfRNxklXvAWmk79IdhczqJxIqJ9rk43tiRXExgcgoXVDIMi7vivmekxj5r0ngDdbOKFq0nr-rAgrbFH2J4ivibbqHgAfaJ4oKPLjpr8PcWRGJ1ZIFTsh487z3TWsw7qt6zRujAhWFSg=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S_-pqAknQJfpn-dOn6CACPPLON8MwrfywDshoBHD0glnHtWghwWDxiTITmU3RKbW_2yAn9zQIfgnE04_0T22ibjpBMZwzgNprsMRBxFh7rbHbUy2kw0rFgNEfObuCjG8tP4FGH=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TH40Npu2KxVmN9yVuoCiqwtSK-pKgWe8mozvBSwunA6-b0jxBfMYFweG_Pwu-cCw84qL9l2F4QNxKDmyf2ZbOjpfnkzcJ3spSIKbwRLy494OzyvQ2T3Okt8T2DDNZ4VzKU05lewVN7QcOg=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9To7MxYIDVWRYTHzznwoAAqHRB5-qVrIVRv13U0pd0ZxZ4H09FQP5IizeUVlyIC1ziiSuQcvJADcfDG-U1hcueH3SAtkP2tnNFw_yU5mf9NHckA_kBIn0z3d3hhcFIGy7amIwSdVmycPuan=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2mvJEv2_uLQmXM1EYsS8qnhlDeFvPY0A-7ZQXOZ4sCKcjYR-qrlFCWrNquTq8PsHYIwEaK5jZF_LE9FWKn9KFSBMnma3z_DPfdVO3ESyDTqpi36UCVrjF5_Cig6kxZvrdsMDyVdTNp9LO=w2000-h1500-k-no", "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4FcCYZPejML3Mzum9DamTtraXmbCRUBg2gtCWG0ZBVHeohfOzRa1YGiATz6O9ckF5PsYHXaPldbTyMb4pg8q-8YmfOkEJMMMbbUhnPWfFPD985d_Tg8EoOmXJk1y0T4o0116kiWR76OI=w2000-h1500-k-no"]</script></section><section class="sec rvw" id="reviews"><div class="wrap"><h2 class="h2 split " aria-label="What customers say"><span class="w"><span class="ch" style="--i:0">W</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">t</span></span> <span class="w"><span class="ch" style="--i:4">c</span><span class="ch" style="--i:5">u</span><span class="ch" style="--i:6">s</span><span class="ch" style="--i:7">t</span><span class="ch" style="--i:8">o</span><span class="ch" style="--i:9">m</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">r</span><span class="ch" style="--i:12">s</span></span> <span class="w"><span class="ch" style="--i:13">s</span><span class="ch" style="--i:14">a</span><span class="ch" style="--i:15">y</span></span></h2><span class="qmark" aria-hidden="true">“</span><div class="r-stage"><figure class="q on" aria-hidden="true"><span class="q-st" aria-label="5 stars">★★★★★</span><blockquote><span class="wd" style="--i:0">A</span> <span class="wd" style="--i:1">great</span> <span class="wd" style="--i:2">haircut</span> <span class="wd" style="--i:3">was</span> <span class="wd" style="--i:4">experienced</span> <span class="wd" style="--i:5">here</span> <span class="wd" style="--i:6">today.</span> <span class="wd" style="--i:7">They</span> <span class="wd" style="--i:8">took</span> <span class="wd" style="--i:9">really</span> <span class="wd" style="--i:10">good</span> <span class="wd" style="--i:11">care</span> <span class="wd" style="--i:12">of</span> <span class="wd" style="--i:13">me</span> <span class="wd" style="--i:14">here</span> <span class="wd" style="--i:15">and</span> <span class="wd" style="--i:16">spent</span> <span class="wd" style="--i:17">time</span> <span class="wd" style="--i:18">with</span> <span class="wd" style="--i:19">making</span> <span class="wd" style="--i:20">sure</span> <span class="wd" style="--i:21">I</span> <span class="wd" style="--i:22">left</span> <span class="wd" style="--i:23">clean</span> <span class="wd" style="--i:24">cut!</span> <span class="wd" style="--i:25">Walk</span> <span class="wd" style="--i:26">out</span> <span class="wd" style="--i:27">of</span> <span class="wd" style="--i:28">Gentlemen&#x27;s</span> <span class="wd" style="--i:29">Barber</span> <span class="wd" style="--i:30">Lounge</span> <span class="wd" style="--i:31">fresh,</span> <span class="wd" style="--i:32">clean</span> <span class="wd" style="--i:33">and</span> <span class="wd" style="--i:34">confident!</span> <span class="wd" style="--i:35">I</span> <span class="wd" style="--i:36">highly</span> <span class="wd" style="--i:37">recommend</span> <span class="wd" style="--i:38">visiting</span> <span class="wd" style="--i:39">this</span> <span class="wd" style="--i:40">Barber</span> <span class="wd" style="--i:41">Shop</span> <span class="wd" style="--i:42">without</span> <span class="wd" style="--i:43">hesitation.</span></blockquote><figcaption><span class="av" aria-hidden="true">B</span><span><b>BRIAN P.</b><small>6 years ago on Google</small></span></figcaption></figure><figure class="q" aria-hidden="false"><span class="q-st" aria-label="5 stars">★★★★★</span><blockquote><span class="wd" style="--i:0">The</span> <span class="wd" style="--i:1">best</span> <span class="wd" style="--i:2">shop</span> <span class="wd" style="--i:3">for</span> <span class="wd" style="--i:4">the</span> <span class="wd" style="--i:5">city</span> <span class="wd" style="--i:6">if</span> <span class="wd" style="--i:7">you</span> <span class="wd" style="--i:8">want</span> <span class="wd" style="--i:9">a</span> <span class="wd" style="--i:10">fade.</span> <span class="wd" style="--i:11">Ask</span> <span class="wd" style="--i:12">for</span> <span class="wd" style="--i:13">Aghiles</span> <span class="wd" style="--i:14">-</span> <span class="wd" style="--i:15">always</span> <span class="wd" style="--i:16">consistent</span> <span class="wd" style="--i:17">and</span> <span class="wd" style="--i:18">precise</span> <span class="wd" style="--i:19">in</span> <span class="wd" style="--i:20">his</span> <span class="wd" style="--i:21">cuts.</span> <span class="wd" style="--i:22">Razor</span> <span class="wd" style="--i:23">line</span> <span class="wd" style="--i:24">ups,</span> <span class="wd" style="--i:25">perfectly</span> <span class="wd" style="--i:26">blended</span> <span class="wd" style="--i:27">fades,</span> <span class="wd" style="--i:28">and</span> <span class="wd" style="--i:29">great</span> <span class="wd" style="--i:30">scissor</span> <span class="wd" style="--i:31">work.</span> <span class="wd" style="--i:32">Listens</span> <span class="wd" style="--i:33">to</span> <span class="wd" style="--i:34">what</span> <span class="wd" style="--i:35">you</span> <span class="wd" style="--i:36">ask</span> <span class="wd" style="--i:37">for</span> <span class="wd" style="--i:38">and</span> <span class="wd" style="--i:39">execution</span> <span class="wd" style="--i:40">is</span> <span class="wd" style="--i:41">elite!</span></blockquote><figcaption><span class="av" aria-hidden="true">B</span><span><b>Brian Y.</b><small>4 months ago on Google</small></span></figcaption></figure><figure class="q" aria-hidden="false"><span class="q-st" aria-label="5 stars">★★★★★</span><blockquote><span class="wd" style="--i:0">Rachid</span> <span class="wd" style="--i:1">is</span> <span class="wd" style="--i:2">the</span> <span class="wd" style="--i:3">best.</span> <span class="wd" style="--i:4">If</span> <span class="wd" style="--i:5">you</span> <span class="wd" style="--i:6">need</span> <span class="wd" style="--i:7">a</span> <span class="wd" style="--i:8">great</span> <span class="wd" style="--i:9">haircut</span> <span class="wd" style="--i:10">then</span> <span class="wd" style="--i:11">look</span> <span class="wd" style="--i:12">for</span> <span class="wd" style="--i:13">Rachid.</span> <span class="wd" style="--i:14">He</span> <span class="wd" style="--i:15">is</span> <span class="wd" style="--i:16">very</span> <span class="wd" style="--i:17">friendly</span> <span class="wd" style="--i:18">and</span> <span class="wd" style="--i:19">you’ll</span> <span class="wd" style="--i:20">get</span> <span class="wd" style="--i:21">a</span> <span class="wd" style="--i:22">great</span> <span class="wd" style="--i:23">haircut!</span></blockquote><figcaption><span class="av" aria-hidden="true">M</span><span><b>Mario P.</b><small>4 months ago on Google</small></span></figcaption></figure></div><div class="r-ctl"><button class="r-p mag" aria-label="Previous review">‹</button><button class="r-n mag" aria-label="Next review">›</button><div class="bar"><i></i></div><span class="r-c"><b>1</b> / 3</span></div></div></section><section class="sec visit" id="visit"><div class="wrap"><h2 class="h2 split " aria-label="Come visit"><span class="w"><span class="ch" style="--i:0">C</span><span class="ch" style="--i:1">o</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">e</span></span> <span class="w"><span class="ch" style="--i:4">v</span><span class="ch" style="--i:5">i</span><span class="ch" style="--i:6">s</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">t</span></span></h2><div class="v-g"><div class="vc glass rv"><h3>Find us</h3><p class="addr">878 Bush St<br>San Francisco, CA 94108</p><p><a href="tel:+14154005206">(415) 400-5206</a></p><p><a href="mailto:redouanekoulougli@gmail.com">redouanekoulougli@gmail.com</a></p><p class="muted sm">Wheelchair accessible entrance, wheelchair accessible restroom.</p></div><div class="vc glass rv" style="--i:1"><h3>Hours</h3><p class="now" hidden><i></i><span></span></p><table><tr data-d="1"><th>Monday</th><td>9 AM – 8 PM</td></tr><tr data-d="2"><th>Tuesday</th><td>9 AM – 8 PM</td></tr><tr data-d="3"><th>Wednesday</th><td>9 AM – 8 PM</td></tr><tr data-d="4"><th>Thursday</th><td>9 AM – 8 PM</td></tr><tr data-d="5"><th>Friday</th><td>9 AM – 8 PM</td></tr><tr data-d="6"><th>Saturday</th><td>9 AM – 8 PM</td></tr><tr data-d="0"><th>Sunday</th><td>10 AM – 7 PM</td></tr></table></div><div class="vc map glass gb rv" style="--i:2"><iframe title="Map showing Berber Barbershop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Berber%20Barbershop%2C%20878%20Bush%20St%2C%20San%20Francisco%2C%20CA%2094108&z=16&output=embed"></iframe></div></div></div></section><section class="cta-w"><div class="cta rv"><h2 class="h2 split" aria-label="See you soon"><span class="w"><span class="ch" style="--i:0">S</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">e</span></span> <span class="w"><span class="ch" style="--i:3">y</span><span class="ch" style="--i:4">o</span><span class="ch" style="--i:5">u</span></span> <span class="w"><span class="ch" style="--i:6">o</span><span class="ch" style="--i:7">n</span></span> <span class="w"><span class="ch" style="--i:8">B</span><span class="ch" style="--i:9">u</span><span class="ch" style="--i:10">s</span><span class="ch" style="--i:11">h</span></span> <span class="w"><span class="ch" style="--i:12">S</span><span class="ch" style="--i:13">t</span></span></h2><p>878 Bush St, San Francisco, CA 94108</p><div class="ctas"><a class="btn wh mag" href="tel:+14154005206"><span>Call (415) 400-5206</span></a><a class="btn gl mag" href="https://www.google.com/maps/search/?api=1&query=Berber%20Barbershop%2C%20878%20Bush%20St%2C%20San%20Francisco%2C%20CA%2094108" target="_blank" rel="noopener"><span>Get directions</span></a></div></div></section></main><footer class="foot"><div class="wrap"><p class="f-big" aria-hidden="true"><span>Berber Barbershop</span></p><div class="f-row"><p>878 Bush St, San Francisco, CA 94108</p><p><a href="tel:+14154005206">(415) 400-5206</a></p><p class="muted sm">Website preview. Photos and reviews come from Berber Barbershop’s public Google listing.</p></div></div></footer><nav class="mbar" aria-label="Quick actions"><a href="tel:+14154005206">Call</a><a href="https://www.google.com/maps/search/?api=1&query=Berber%20Barbershop%2C%20878%20Bush%20St%2C%20San%20Francisco%2C%20CA%2094108" target="_blank" rel="noopener">Directions</a></nav><div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous photo">‹</button><img alt="" referrerpolicy="no-referrer"><button class="lb-n" aria-label="Next photo">›</button></div>
+<script>const HOURS=[[[600, 1140]], [[540, 1200]], [[540, 1200]], [[540, 1200]], [[540, 1200]], [[540, 1200]], [[540, 1200]]];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const root=document.documentElement;
+
+/* intro */
+(function(){const pre=$('.pre');if(!pre||RM){root.style.setProperty('--t0','0s');pre&&pre.remove();return}
+ document.body.classList.add('lock');const hold=+(pre.dataset.hold||1350);
+ setTimeout(()=>{pre.classList.add('out');document.body.classList.remove('lock')},hold);setTimeout(()=>pre.remove(),hold+1200)})();
+
+/* scroll-driven bits (one rAF loop) */
+const hdr=$('#hdr'),prog=$('.prog'),mbar=$('.mbar'),hin=$('.h-in'),hbg=$('.h-bg');
+let lastY=scrollY,vel=0;const subs=[];
+function frame(){const y=scrollY,H=root.scrollHeight-innerHeight;vel=vel*.85+(y-lastY)*.15;
+ if(hdr){hdr.classList.toggle('sc',y>30);hdr.classList.toggle('hide',y>innerHeight*.9&&y>lastY+2)}
+ if(prog)prog.style.transform=`scaleX(${H>0?y/H:0})`;
+ if(mbar)mbar.classList.toggle('show',y>innerHeight*.6);
+ if(!RM&&y<innerHeight*1.2){if(hin){hin.style.transform=`translateY(${y*.22}px)`;hin.style.opacity=clamp(1-y/(innerHeight*.75),0,1)}if(hbg)hbg.style.transform=`scale(${1+y/innerHeight*.12}) translateY(${y*.15}px)`}
+ subs.forEach(f=>f(y));lastY=y;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* reveal + counters */
+function countUp(el){const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);if(RM||!to)return;const t0=performance.now(),dur=1800;
+ const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.split,.f-big,.stat').forEach(el=>io.observe(el));
+
+/* lede: words light up with scroll */
+(function(){const L=$('[data-words]');if(!L)return;const ws=$$('.wd',L);if(RM){ws.forEach(w=>w.classList.add('on'));return}
+ subs.push(()=>{const r=L.getBoundingClientRect();const p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1);const n=Math.round(p*ws.length*1.05);ws.forEach((w,i)=>w.classList.toggle('on',i<n))})})();
+
+/* marquee with scroll velocity */
+(function(){const t=$('.mq-t');if(!t||RM)return;let x=0,w=0;const m=()=>w=t.scrollWidth/3;m();addEventListener('resize',m);
+ subs.push(()=>{x-=.6+Math.abs(vel)*.35;if(-x>=w)x+=w;t.style.transform=`translate3d(${x}px,0,0) skewX(${clamp(-vel*.25,-8,8)}deg)`})})();
+
+/* cursor glow */
+(function(){const g=$('.glow');if(!g||!FINE||RM)return;let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;g.classList.add('on')});document.addEventListener('pointerleave',()=>g.classList.remove('on'));
+ subs.push(()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;g.style.transform=`translate3d(${x}px,${y}px,0)`})})();
+
+/* spotlight cards + magnetic buttons */
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+if(FINE&&!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;b.style.transform=`translate(${dx*.18}px,${dy*.3}px)`;const s=b.querySelector('span');if(s)s.style.transform=`translate(${dx*.1}px,${dy*.14}px)`});
+ b.addEventListener('pointerleave',()=>{b.style.transform='';const s=b.querySelector('span');if(s)s.style.transform=''})});
+
+/* gallery: pinned horizontal scroll, parallax, lightbox */
+(function(){const sec=$('.gal');if(!sec)return;const tr=$('.g-track'),pin=$('.gal-pin'),bar=$('.g-prog i'),items=$$('.g-i');let dist=0;
+ const mobile=()=>innerWidth<=760;
+ const lay=()=>{if(mobile()){sec.style.height='';return}dist=Math.max(0,tr.scrollWidth-innerWidth);sec.style.height=(pin.offsetHeight+dist)+'px'};
+ addEventListener('load',lay);addEventListener('resize',lay);lay();
+ subs.push(()=>{if(mobile())return;const top=sec.getBoundingClientRect().top;const p=dist?clamp(-top/dist,0,1):0;tr.style.transform=`translate3d(${-p*dist}px,0,0)`;if(bar)bar.style.transform=`scaleX(${p})`;
+  if(!RM)items.forEach(it=>{const r=it.getBoundingClientRect();const c=(r.left+r.width/2)/innerWidth-.5;it.style.setProperty('--px',(-c*8)+'%')})});
+ const data=JSON.parse($('#g-data').textContent),lb=$('.lb'),li=$('img',lb);let cur=0;
+ const show=i=>{cur=(i+data.length)%data.length;li.src=data[cur];li.style.animation='none';li.offsetWidth;li.style.animation=''};
+ const close=()=>{lb.hidden=true;document.body.classList.remove('lock')};
+ items.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false;document.body.classList.add('lock');$('.lb-x').focus()}));
+ $('.lb-x').addEventListener('click',close);$('.lb-n').addEventListener('click',()=>show(cur+1));$('.lb-p').addEventListener('click',()=>show(cur-1));
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)})})();
+
+/* reviews */
+(function(){const qs=$$('.q');if(qs.length<2)return;const bar=$('.bar i'),cnt=$('.r-c b');let i=0,t;
+ const go=n=>{qs[i].classList.remove('on');qs[i].setAttribute('aria-hidden','true');i=(n+qs.length)%qs.length;qs[i].classList.add('on');qs[i].setAttribute('aria-hidden','false');if(cnt)cnt.textContent=i+1;run()};
+ const run=()=>{clearTimeout(t);if(RM)return;bar.classList.remove('run');bar.offsetWidth;bar.classList.add('run');t=setTimeout(()=>go(i+1),8000)};
+ $('.r-n').addEventListener('click',()=>go(i+1));$('.r-p').addEventListener('click',()=>go(i-1));
+ const st=$('.r-stage');let sx=null;st.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null});
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){qs[0].classList.remove('on');void qs[0].offsetWidth;qs[0].classList.add('on');run();o.disconnect()}},{threshold:.4}).observe(st)})();
+(function(){const q=$('.q.on');if(q)q.setAttribute('aria-hidden','false')})();
+
+/* open now (San Francisco time) */
+(function(){const box=$('.now');if(!box||typeof HOURS==='undefined')return;
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=(+p.hour%24)*60+(+p.minute);
+ const row=$(`tr[data-d="${d}"]`);row&&row.classList.add('today');
+ const fmt=x=>{x%=1440;let h=Math.floor(x/60),mi=x%60,ap=h<12?'AM':'PM';h=h%12||12;return mi?`${h}:${String(mi).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
+ const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let msg='',open=false;const today=HOURS[d],yest=HOURS[(d+6)%7];
+ if(Array.isArray(yest))for(const[s,e]of yest)if(e>1440&&m<e-1440){open=true;msg=`Open now until ${fmt(e)}`}
+ if(!open&&Array.isArray(today))for(const[s,e]of today)if(m>=s&&m<e){open=true;msg=`Open now until ${fmt(e)}`}
+ if(!open){if(today==='?')msg='Call to confirm today’s hours';else{if(Array.isArray(today))for(const[s]of today)if(s>m){msg=`Closed now, opens at ${fmt(s)}`;break}
+  if(!msg)for(let k=1;k<8;k++){const v=HOURS[(d+k)%7];if(Array.isArray(v)){msg=`Closed now, opens ${k===1?'tomorrow':N[(d+k)%7]} at ${fmt(v[0][0])}`;break}}}}
+ if(msg){box.hidden=false;box.classList.toggle('open',open);$('span',box).textContent=msg}})();
+
+/* fit the giant footer name to the width */
+(function(){const f=$('.f-big');if(!f)return;const s=$('span',f);const fit=()=>{f.style.fontSize='100px';const w=f.clientWidth,sw=s.scrollWidth;f.style.fontSize=Math.min(260,100*w/sw*.98)+'px'};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit)})();
+
+/* never break a word: shrink big headings until the widest word fits */
+(function(){const els=$$('.h1,.split');const fit=()=>els.forEach(h=>{h.style.fontSize='';const W=h.clientWidth;if(!W)return;const m=Math.max(...$$('.w',h).map(w=>w.scrollWidth));if(m>W){const fs=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=(fs*W/m*.97)+'px'}});
+ fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)})})();
+
+/* broken photos */
+$$('img[referrerpolicy]').forEach(im=>im.addEventListener('error',()=>{const b=im.closest('.g-i,.sl');if(b)b.remove();else im.style.visibility='hidden'}));
+
+</script>
+</body></html>
